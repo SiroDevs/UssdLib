@@ -8,8 +8,8 @@ import 'package:styled_widget/styled_widget.dart';
 // Project imports:
 import '../../../../common/utils/validators.dart';
 import '../../../../common/widgets/glass/glass_bottom_sheet.dart';
-import '../../../../common/widgets/glass/glass_button.dart';
-import '../../../../common/widgets/glass/glass_input_field.dart';
+import '../../../../common/widgets/action/glass_button.dart';
+import '../../../../common/widgets/input/glass_input_field.dart';
 import '../../../../data/models/ussd/ussd_code.dart';
 import '../../../../l10n/l10n.dart';
 import '../../cubit/ussd_codes_cubit.dart';

@@ -16,7 +16,7 @@ class GlassCard extends StatelessWidget {
     this.onTap,
     this.horizontalPadding = 24,
     this.verticalPadding = 16,
-    this.radius = GlassTokens.pillRadius,
+    this.radius = GlassTokens.pillRadius1,
   });
 
   final Widget child;

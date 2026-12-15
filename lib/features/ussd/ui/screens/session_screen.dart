@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 // Project imports:
-import '../../../../common/widgets/glass/glass_app_bar.dart';
+import '../../../../common/widgets/action/glass_app_bar.dart';
 import '../../../../common/widgets/layout/glass_background.dart';
 import '../../../../data/models/ussd/ussd_models.dart';
 import '../../../../l10n/l10n.dart';

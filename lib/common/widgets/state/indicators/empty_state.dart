@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
-import '../../glass/glass_button.dart';
+import '../../action/glass_button.dart';
 import '../../glass/glass_card.dart';
 
 // Glass card shown when a list has nothing to display

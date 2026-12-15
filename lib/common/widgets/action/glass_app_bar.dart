@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
-import 'glass_surface.dart';
+import '../glass/glass_surface.dart';
 
 // Floating glass app bar with optional leading and action widgets
 class GlassAppBar extends StatelessWidget {

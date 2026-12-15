@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../common/utils/context_utils.dart';
 import '../../../../common/widgets/label/section_header.dart';
 import '../../../../l10n/l10n.dart';
-import '../../../favorites/ui/widgets/favorites_section.dart';
+import '../widgets/favorites_section.dart';
 import '../../../history/ui/widgets/history_section.dart';
 import '../../../ussd_codes/ui/sheets/code_form_sheet.dart';
 

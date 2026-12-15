@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'glass_button.dart';
 
 // Round glass action button
-class GlassFloatingActionButton extends StatelessWidget {
-  const GlassFloatingActionButton({
+class GlassFab extends StatelessWidget {
+  const GlassFab({
     super.key,
     required this.icon,
     required this.tooltip,

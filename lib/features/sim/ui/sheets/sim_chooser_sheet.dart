@@ -7,7 +7,7 @@ import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
 import '../../../../common/widgets/glass/glass_bottom_sheet.dart';
-import '../../../../common/widgets/glass/glass_button.dart';
+import '../../../../common/widgets/action/glass_button.dart';
 import '../../../../data/models/platform/sim_info.dart';
 import '../../../../l10n/l10n.dart';
 import '../../cubit/sim_cubit.dart';

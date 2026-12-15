@@ -10,15 +10,15 @@ import 'package:go_router/go_router.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
-import '../../../../core/router/app_routes.dart';
-import '../../../../features/ussd_codes/cubit/ussd_codes_cubit.dart';
-import '../../../../features/ussd_codes/ui/sheets/code_form_sheet.dart';
-import '../../../../l10n/l10n.dart';
-import '../../../utils/context_utils.dart';
-import '../../glass/glass_app_bar.dart';
-import '../../glass/glass_floating_action_button.dart';
-import '../../glass/glass_navigation_bar.dart';
-import '../../layout/glass_background.dart';
+import '../../../core/router/app_routes.dart';
+import '../../../features/ussd_codes/cubit/ussd_codes_cubit.dart';
+import '../../../features/ussd_codes/ui/sheets/code_form_sheet.dart';
+import '../../../l10n/l10n.dart';
+import '../../utils/context_utils.dart';
+import 'glass_app_bar.dart';
+import 'glass_fab.dart';
+import 'glass_nav_bar.dart';
+import '../layout/glass_background.dart';
 
 // Glass shell around the three main tabs
 class AppNavShell extends StatelessWidget {
@@ -52,20 +52,20 @@ class AppNavShell extends StatelessWidget {
         child: Scaffold(
           backgroundColor: Colors.transparent,
           extendBody: true,
-          floatingActionButton: GlassFloatingActionButton(
+          floatingActionButton: GlassFab(
             icon: Icons.dialpad_rounded,
             tooltip: l10n.newSession,
             onPressed: context.openSession,
           ),
           bottomNavigationBar: SafeArea(
             top: false,
-            child: GlassNavigationBar(
+            child: GlassNavBar(
               selectedIndex: _selectedIndex,
               onSelected: (index) => context.goNamed(tabRoutes[index]),
               items: [
-                GlassNavigationItem(icon: Icons.home_rounded, label: l10n.navHome),
-                GlassNavigationItem(icon: Icons.list_alt_rounded, label: l10n.navCodes),
-                GlassNavigationItem(icon: Icons.settings_rounded, label: l10n.navSettings),
+                GlassNavItem(icon: Icons.home_rounded, label: l10n.navHome),
+                GlassNavItem(icon: Icons.list_alt_rounded, label: l10n.navCodes),
+                GlassNavItem(icon: Icons.settings_rounded, label: l10n.navSettings),
               ],
             ).padding(horizontal: 16, bottom: 12),
           ),

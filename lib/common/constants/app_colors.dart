@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const brand = Color(0xFF3B82F6);
+  static const brand = Color(0xFFBF360C);
   static const onBrand = Color(0xFFFFFFFF);
 
   static const lightText = Color(0xFF0F172A);
@@ -23,5 +23,5 @@ class AppColors {
   static const lightBackdrop = [Color(0xFFE8F0FF), Color(0xFFF3E8FF)];
   static const darkBackdrop = [Color(0xFF0B1020), Color(0xFF1B1038)];
   static const lightBlobs = [Color(0xFF93C5FD), Color(0xFFD8B4FE)];
-  static const darkBlobs = [Color(0xFF3B82F6), Color(0xFF8B5CF6)];
+  static const darkBlobs = [Color(0xFFF57C00), Color(0xFF8B5CF6)];
 }

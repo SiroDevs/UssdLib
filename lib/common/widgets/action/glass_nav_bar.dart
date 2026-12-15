@@ -6,26 +6,26 @@ import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
 import '../../../core/theme/glass_tokens.dart';
-import 'glass_surface.dart';
+import '../glass/glass_surface.dart';
 
 // Destination shown in the glass navigation bar
-class GlassNavigationItem {
-  const GlassNavigationItem({required this.icon, required this.label});
+class GlassNavItem {
+  const GlassNavItem({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
 }
 
 // Floating glass navigation bar
-class GlassNavigationBar extends StatelessWidget {
-  const GlassNavigationBar({
+class GlassNavBar extends StatelessWidget {
+  const GlassNavBar({
     super.key,
     required this.items,
     required this.selectedIndex,
     required this.onSelected,
   });
 
-  final List<GlassNavigationItem> items;
+  final List<GlassNavItem> items;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
@@ -52,7 +52,7 @@ class GlassNavigationBar extends StatelessWidget {
 class _NavigationTile extends StatelessWidget {
   const _NavigationTile({required this.item, required this.selected});
 
-  final GlassNavigationItem item;
+  final GlassNavItem item;
   final bool selected;
 
   @override

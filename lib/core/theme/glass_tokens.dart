@@ -11,7 +11,8 @@ class GlassTokens extends ThemeExtension<GlassTokens> {
     required this.blurSigma,
   });
 
-  static const double pillRadius = 999;
+  static const double pillRadius = 100;
+  static const double pillRadius1 = 20;
   static const double panelRadius = 36;
 
   final Color surfaceColor;

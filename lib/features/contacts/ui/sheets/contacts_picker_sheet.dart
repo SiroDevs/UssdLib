@@ -6,9 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
-import '../../../../common/widgets/glass/glass_button.dart';
+import '../../../../common/widgets/action/glass_button.dart';
 import '../../../../common/widgets/glass/glass_card.dart';
-import '../../../../common/widgets/glass/glass_input_field.dart';
+import '../../../../common/widgets/input/glass_input_field.dart';
 import '../../../../common/widgets/state/indicators/skeletons.dart';
 import '../../../../l10n/l10n.dart';
 import '../../cubit/contacts_cubit.dart';

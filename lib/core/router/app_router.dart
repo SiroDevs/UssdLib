@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 
 // Project imports:
-import '../../common/widgets/action/nav/app_nav_shell.dart';
+import '../../common/widgets/action/app_nav_shell.dart';
 import '../../data/models/ussd/ussd_models.dart';
 import '../../features/home/ui/screens/home_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';

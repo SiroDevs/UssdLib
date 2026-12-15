@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 // Project imports:
 import '../../../core/theme/glass_tokens.dart';
-import 'glass_surface.dart';
+import '../glass/glass_surface.dart';
 
 // Pill-shaped glass button with ripple feedback
 class GlassButton extends StatelessWidget {

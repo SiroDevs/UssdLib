@@ -7,9 +7,9 @@ import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
 import '../../../../common/utils/exceptions/ussd_error.dart';
-import '../../../../common/widgets/glass/glass_button.dart';
+import '../../../../common/widgets/action/glass_button.dart';
 import '../../../../common/widgets/glass/glass_card.dart';
-import '../../../../common/widgets/glass/glass_loading_indicator.dart';
+import '../../../../common/widgets/state/indicators/glass_loading_indicator.dart';
 import '../../../../common/widgets/glass/glass_session_bubble.dart';
 import '../../../../core/theme/glass_tokens.dart';
 import '../../../../domain/repos/permissions_repo.dart';

@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 // Project imports:
-import '../../../common/widgets/glass/glass_button.dart';
+import '../../../common/widgets/action/glass_button.dart';
 import '../../../common/widgets/glass/glass_card.dart';
 import '../../../common/widgets/glass/glass_dialog.dart';
 import '../../../core/theme/font_scale_cubit.dart';

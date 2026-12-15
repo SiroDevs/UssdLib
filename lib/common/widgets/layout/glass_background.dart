@@ -17,8 +17,8 @@ class GlassBackground extends StatelessWidget {
         ? const [Color(0xFF0B1020), Color(0xFF1B1038)]
         : const [Color(0xFFE8F0FF), Color(0xFFF3E8FF)];
     final blobColors = isDark
-        ? const [Color(0xFF3B82F6), Color(0xFF8B5CF6)]
-        : const [Color(0xFF93C5FD), Color(0xFFD8B4FE)];
+        ? const [Color(0xFFF57C00), Color(0xFFE30000)]
+        : const [Color(0xFFFFB74D), Color(0xFFEEDAC4)];
 
     return Stack(
       children: [

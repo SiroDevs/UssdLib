@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
-import 'glass_surface.dart';
+import '../glass/glass_surface.dart';
 
 // Glass text field with optional trailing action widgets
 class GlassInputField extends StatelessWidget {

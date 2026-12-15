@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Project imports:
-import 'glass_surface.dart';
+import '../../glass/glass_surface.dart';
 
 // Small glass spinner
 class GlassLoadingIndicator extends StatelessWidget {

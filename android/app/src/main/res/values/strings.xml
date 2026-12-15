@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UssdLib</string>
+    <string name="accessibility_service_description">Reads USSD dialog text from the phone app so UssdLib can show it and send your replies. It only acts while a USSD session started from UssdLib is running.</string>
+</resources>

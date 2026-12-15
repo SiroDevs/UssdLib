@@ -7,7 +7,7 @@ import 'package:styled_widget/styled_widget.dart';
 // Project imports:
 import '../../../core/theme/glass_tokens.dart';
 import '../../../l10n/l10n.dart';
-import '../glass/glass_button.dart';
+import '../action/glass_button.dart';
 import '../glass/glass_surface.dart';
 
 // Numeric and alphabetic glass keyboard with USSD characters
