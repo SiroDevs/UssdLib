@@ -9,6 +9,7 @@
 .buildlog/
 .history
 .svn/
+*.zip
 .swiftpm/
 migrate_working_dir/
 
@@ -17,6 +18,10 @@ migrate_working_dir/
 *.ipr
 *.iws
 .idea/
+*.zip
+*.gz
+.env
+.wakatime-project
 
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
@@ -43,6 +48,4 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-
-# Widget Preview related
-.widget_preview/
+/android/build/
