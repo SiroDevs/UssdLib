@@ -15,7 +15,6 @@ import '../../../../core/theme/glass_tokens.dart';
 import '../../../../domain/repos/permissions_repo.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../history/utils/status_presentation.dart';
-import '../../../settings/cubit/settings_cubit.dart';
 import '../../cubit/ussd_cubit.dart';
 
 // Conversation view for the running or finished session
@@ -44,15 +43,9 @@ class SessionTranscript extends StatelessWidget {
     ).padding(vertical: 6);
   }
 
-  List<Widget> _items(BuildContext context, UssdState state, SettingsState settings) {
+  List<Widget> _items(BuildContext context, UssdState state) {
     final l10n = context.l10n;
     return [
-      if (!settings.accessibilityEnabled)
-        _notice(
-          l10n.accessibilityMessage,
-          actionLabel: l10n.openSettings,
-          onAction: context.read<SettingsCubit>().openAccessibilitySettings,
-        ),
       for (final message in state.messages)
         GlassSessionBubble(text: message.text, fromUser: message.fromUser),
       if (state.status == UssdSessionStatus.dialing) const GlassLoadingIndicator().padding(vertical: 8),
@@ -76,15 +69,11 @@ class SessionTranscript extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<UssdCubit, UssdState>(
       builder: (context, state) {
-        return BlocBuilder<SettingsCubit, SettingsState>(
-          builder: (context, settings) {
-            final items = _items(context, state, settings);
-            return ListView(
-              reverse: true,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              children: items.reversed.toList(),
-            );
-          },
+        final items = _items(context, state);
+        return ListView(
+          reverse: true,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          children: items.reversed.toList(),
         );
       },
     );

@@ -11,16 +11,29 @@ object UssdBridge {
     var sessionActive = false
     var lastMessage: String? = null
 
+    // True while the session runs through TelephonyManager, with no system dialog
+    var inApp = false
+    var inAppSubscriptionId: Int? = null
+
+    // Changes on every dial so late callbacks of an old session can be ignored
+    var sessionToken = 0
+        private set
+
     private val mainHandler = Handler(Looper.getMainLooper())
 
     fun begin() {
         sessionActive = true
         lastMessage = null
+        inApp = false
+        inAppSubscriptionId = null
+        sessionToken++
     }
 
     fun end() {
         sessionActive = false
         lastMessage = null
+        inApp = false
+        inAppSubscriptionId = null
     }
 
     fun emitMessage(text: String, expectsInput: Boolean) {
