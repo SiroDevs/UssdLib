@@ -7,34 +7,23 @@ import '../../../data/models/platform/platform_models.dart';
 import '../../../domain/repos/ussd_repo.dart';
 
 class SimState {
-  const SimState({this.sims = const [], this.selectedSubscriptionId, this.loaded = false});
+  const SimState({this.sims = const []});
 
   final List<SimInfo> sims;
-  final int? selectedSubscriptionId;
-  final bool loaded;
 }
 
-// Detects active SIMs and remembers the selected one
+// Detects the active SIMs. The choice itself is never stored, so the
+// user is asked again for every session.
 class SimCubit extends Cubit<SimState> {
   SimCubit() : super(const SimState());
 
   final _repo = getIt<UssdRepo>();
 
-  SimInfo? get selectedSim {
-    return state.sims
-        .where((sim) => sim.subscriptionId == state.selectedSubscriptionId)
-        .firstOrNull;
-  }
-
-  // Loads SIMs once; later calls reuse the result
-  Future<void> ensureLoaded() async {
-    if (state.loaded) return;
+  // Re-reads the SIMs on every call so a swapped SIM or a permission
+  // granted after launch is picked up
+  Future<List<SimInfo>> refresh() async {
     final sims = await _repo.loadSims();
-    final onlySim = sims.length == 1 ? sims.first.subscriptionId : null;
-    emit(SimState(sims: sims, selectedSubscriptionId: onlySim, loaded: true));
-  }
-
-  void select(int subscriptionId) {
-    emit(SimState(sims: state.sims, selectedSubscriptionId: subscriptionId, loaded: true));
+    if (!isClosed) emit(SimState(sims: sims));
+    return sims;
   }
 }

@@ -10,11 +10,17 @@ import '../../../l10n/l10n.dart';
 import '../action/glass_button.dart';
 import '../glass/glass_surface.dart';
 
-// Numeric and alphabetic glass keyboard with USSD characters
+// Glass keyboard with USSD characters. It is a plain number pad unless
+// [allowAlphabetic] is set, which adds the ABC/123 switch.
 class GlassKeyboard extends StatefulWidget {
-  const GlassKeyboard({super.key, required this.onKeyPressed});
+  const GlassKeyboard({
+    super.key,
+    required this.onKeyPressed,
+    this.allowAlphabetic = false,
+  });
 
   final ValueChanged<String> onKeyPressed;
+  final bool allowAlphabetic;
 
   @override
   State<GlassKeyboard> createState() => _GlassKeyboardState();
@@ -34,6 +40,13 @@ class _GlassKeyboardState extends State<GlassKeyboard> {
   ];
 
   bool _alphabetic = false;
+
+  @override
+  void didUpdateWidget(GlassKeyboard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Always fall back to the number pad once the word keyboard is not allowed
+    if (!widget.allowAlphabetic) _alphabetic = false;
+  }
 
   void _toggleMode() => setState(() => _alphabetic = !_alphabetic);
 
@@ -86,7 +99,7 @@ class _GlassKeyboardState extends State<GlassKeyboard> {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final row in rows) _row([for (final key in row) _characterKey(key)]),
-            _bottomRow(),
+            if (widget.allowAlphabetic) _bottomRow(),
           ],
         ),
       ),

@@ -9,7 +9,7 @@ import 'package:styled_widget/styled_widget.dart';
 // Project imports:
 import '../../../../common/utils/validators.dart';
 import '../../../../common/widgets/glass/glass_bottom_sheet.dart';
-import '../../../../common/widgets/action/glass_button.dart';
+import '../../../../common/widgets/action/glass_fab.dart';
 import '../../../../common/widgets/input/glass_input_field.dart';
 import '../../../../common/widgets/input/glass_keyboard.dart';
 import '../../../../l10n/l10n.dart';
@@ -100,16 +100,16 @@ class _SessionComposerState extends State<SessionComposer> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.invalidCode)));
       return;
     }
-    final simCubit = context.read<SimCubit>();
-    await simCubit.ensureLoaded();
+    // SIMs are re-read and the user is asked on every session. A dismissed
+    // chooser cancels the dial and keeps the typed code.
+    final sims = await context.read<SimCubit>().refresh();
     if (!mounted) return;
 
-    var sim = simCubit.selectedSim;
-    if (sim == null && simCubit.state.sims.length > 1) {
-      sim = await showSimChooser(context);
+    var sim = sims.firstOrNull;
+    if (sims.length > 1) {
+      sim = await showSimChooser(context, sims);
       if (sim == null) return;
     }
-    sim ??= simCubit.state.sims.firstOrNull;
 
     bloc.dial(
       code: code,
@@ -129,30 +129,27 @@ class _SessionComposerState extends State<SessionComposer> {
         final canSubmit = !state.isRunning || state.expectsInput;
         return Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: GlassInputField(
-                    controller: _controller,
-                    hintText: replying ? l10n.enterReply : l10n.enterUssdCode,
-                    readOnly: true,
-                    actions: [
-                      IconButton(tooltip: l10n.pasteTooltip, icon: const Icon(Icons.content_paste_rounded), onPressed: _paste),
-                      IconButton(tooltip: l10n.contactsTooltip, icon: const Icon(Icons.contacts_rounded), onPressed: _pickContact),
-                      IconButton(tooltip: l10n.deleteTooltip, icon: const Icon(Icons.backspace_outlined), onPressed: _deleteLast),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                GlassButton(
-                  tint: Theme.of(context).colorScheme.primary.withValues(alpha: 0.25),
-                  onPressed: canSubmit ? _submit : null,
-                  child: Text(replying ? l10n.send : l10n.dial),
-                ),
+            GlassInputField(
+              controller: _controller,
+              hintText: replying ? l10n.enterReply : l10n.enterUssdCode,
+              readOnly: true,
+              actions: [
+                IconButton(tooltip: l10n.pasteTooltip, icon: const Icon(Icons.content_paste_rounded), onPressed: _paste),
+                IconButton(tooltip: l10n.contactsTooltip, icon: const Icon(Icons.contacts_rounded), onPressed: _pickContact),
+                IconButton(tooltip: l10n.deleteTooltip, icon: const Icon(Icons.backspace_outlined), onPressed: _deleteLast),
               ],
             ).padding(bottom: 10),
-            GlassKeyboard(onKeyPressed: _append),
+            // Number pad only; the word keyboard is offered during a running session
+            GlassKeyboard(onKeyPressed: _append, allowAlphabetic: state.isRunning),
+            Center(
+              child: GlassFab(
+                icon: replying ? Icons.send_rounded : Icons.call_rounded,
+                tooltip: replying ? l10n.send : l10n.dial,
+                onPressed: canSubmit ? _submit : null,
+              ),
+            ).padding(top: 12),
           ],
         ).padding(horizontal: 12, bottom: 8);
       },
